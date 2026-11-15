@@ -41,7 +41,7 @@ Designed, implemented, and tested an end-to-end correlated AI defense pipeline w
 
 `Python` `Ollama` `llama3.2` `AWS EC2` `Ubuntu Linux` `Docker` `Docker Networking` `Linux Security` `Cilium Tetragon v1.8.0` `eBPF` `TracingPolicy` `LSM Hooks` `Kernel Enforcement` `SIGKILL` `SOAR` `Event Correlation` `Automated Quarantine` `Data Loss Prevention` `Shannon Entropy` `Egress Proxy` `Runtime Threat Detection` `Latency Benchmarking` `JSONL Audit Logging` `Container Isolation` `Grype` `Regression Testing` `Git` `GitHub`
 
- [View End-to-End Correlated AI Defense — Real-Time eBPF Event Attribution, Kernel Enforcement (SIGKILL) & Output Leakage Prevention](https://docs.google.com/document/d/1zogAl6igK5tDw5p5HTGCrOx6eY7QO5o-/edit?usp=sharing&ouid=117891865848714392423&rtpof=true&sd=true)
+ [View End-to-End Correlated AI Defense — Real-Time eBPF Event Attribution, Kernel Enforcement (SIGKILL) & Output Leakage Prevention](https://docs.google.com/document/d/1K3NbcaDpwdprum89FT4ZuPlHHf4LMLZW/edit?usp=sharing&ouid=117891865848714392423&rtpof=true&sd=true)
  
 ---
 
