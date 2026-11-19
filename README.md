@@ -4,7 +4,39 @@ This repository documents selected cybersecurity and DevSecOps tasks I worked on
 
 The projects below demonstrate my practical experience in application security, secure CI/CD, security automation, software supply-chain security, container security, policy-as-code, vulnerability management, and cloud security.
 
-----
+---
+
+# Zero-Trust Cloud Control-Plane Defense — Automated IAM Privilege-Escalation Detection, Session Revocation & Self-Healing Drift Remediation
+
+Designed, implemented, and tested a control-plane defense for an emulated AWS environment (LocalStack on an EC2 host) within the Enterprise DevSecOps Pipeline: a policy-as-code gate in front of Terraform, a stateful CloudTrail and EventBridge detector with AssumeRole attribution, a fail-closed IAM quarantine responder, and a drift reconciler that snapshots and rolls back out-of-band changes. The work addressed the risk that an attacker with an over-privileged IAM identity can escalate, disable logging, harvest secrets, or persist through console changes without touching a workload.
+
+### Key Activities
+
+- Provisioned a multi-tier cloud with Terraform: VPC with subnets and a security group, a customer-managed KMS key with rotation, SSE-KMS audit and forensics buckets, a Secrets Manager secret, Developer, CI/CD and Production IAM roles, CloudTrail, an EventBridge security rule, and an SQS queue with a dead-letter queue; the final plan reported no changes.
+- Enforced a pre-deployment OPA/Rego policy gate with conftest that accepted the compliant fixture (9 of 9), rejected all eight adversarial violations, and passed the real Terraform plan.
+- Developed a stateful detector over CloudTrail and EventBridge events with event and timestamp validation, de-duplication, atomic state persistence, and AssumeRole chain tracking (Developer → CI/CD → Production) that attributes assumed-role actions to the originating IAM user.
+- Implemented detection rules for IAM privilege escalation, defense evasion (KMS key-rotation disablement, S3 bucket-policy deletion, CloudTrail StopLogging), and secret-harvesting bursts (three distinct secrets within 30 seconds).
+- Built a fail-closed SOAR responder that is dry-run by default and requires an explicit `--execute` flag. It validates every alert before any change, protects break-glass principals, refuses root, and on HIGH or CRITICAL alerts attaches an explicit DenyAll policy, applies an `aws:TokenIssueTime` revocation policy, and deactivates access keys, with each control independently read back before reporting `QUARANTINE_VERIFIED`.
+- Extended the responder to apply the session-revocation policy to every role in the attacker’s observed AssumeRole chain, after Scenario 1 showed that an already-issued role session survives user quarantine, and verified the attached policies on both chain roles.
+- Executed Scenario 1 (multi-hop privilege escalation): a disposable user assumed the Developer and CI/CD roles and attached AdministratorAccess; the alert was attributed to the originating user and quarantine verified 3 of 3 controls.
+- Executed Scenario 2 (defense evasion) against native CloudTrail events, with CRITICAL alerts, verified quarantine and restoration of the KMS rotation setting and the S3 bucket policy. LocalStack emits no native StopLogging event, so a state-polling monitor detected it, restored logging in about 2 seconds, and attributed the caller from the emulator’s observed-call summary under a single-candidate rule.
+- Detected and quarantined a secret-harvesting burst and fixed a burst-detection defect found during testing, with a regression test.
+- Found a detector/responder mismatch in the alert name `privileged_role_chain`, which would have caused the responder to skip those alerts. Corrected it and added a contract test that fails whenever the responder does not support an alert type the detector emits.
+- Built a drift reconciler that compares seven monitored security resources with an HMAC-protected baseline bound to the Terraform configuration digest. It saves a 0600 forensic snapshot before any change, applies targeted boto3 rollbacks, and re-checks; it restored an injected public SSH rule, a rogue IAM trust statement, and S3 bucket policy and encryption changes.
+- Added a periodic scheduler for the reconciler and demonstrated three clean check-mode cycles, with automatic remediation under the scheduler left untested and stated as such.
+- Executed 77 automated tests, all passing, covering false-positive avoidance, break-glass protection, malformed-event rejection, role-chain attribution, and responder behaviour.
+- Benchmarked the responder on simulated alerts (10 of 10 verified, mean 0.254 s, maximum 0.317 s) and the native pipeline in three configurations: the earlier CloudTrail-event-time watcher (10 of 10 verified, mean 3.569 s) and the final in-process watcher, timed from EventBridge PutEvents to independent IAM read-back (three sets of ten: 30 of 30 verified, 22 under one second, median 0.616 s, with eight slow runs of 9.2 to 31.3 s).
+- Retained every run as evidence, including failed and slow ones. A shorter IAM client timeout was tested and reverted because it turned stalls into fail-closed failures (5 of 30 runs), and a recorded rerun of the earlier per-alert-process watcher gave a median of 1.598 s with one timeout.
+- Documented limitations in the report: LocalStack does not evaluate `aws:TokenIssueTime` on role sessions, so policy attachment is verified but actual STS session invalidation is not; the synthetic benchmarks exclude CloudTrail delivery delay; the slow runs are consistent with intermittent emulator IAM stalls but the root cause was not isolated; the watcher does not retry a failed alert; and the HMAC key shares a host with the baseline.
+- Preserved alerts, forensic snapshots, benchmark JSON and logs, scheduler logs, policy fixtures, and screenshots, and published the Terraform, policies, detector, responder, reconciler, scheduler, tests, and evidence to the GitHub repository across milestone commits `3ba02be`, `92300f9`, `42b2a7e`, `18aea88`, `0d55e35`, and `355de1c`.
+
+### Tools & Technologies
+
+`Python` `boto3` `pytest` `Terraform` `LocalStack` `Docker` `AWS EC2` `Ubuntu Linux` `AWS IAM` `AWS STS` `CloudTrail` `EventBridge` `SQS` `KMS` `S3` `Secrets Manager` `VPC` `OPA` `Rego` `Conftest` `Policy as Code` `SOAR` `Automated Quarantine` `Session Revocation` `Privilege Escalation Detection` `Configuration Drift Detection` `Forensic Snapshots` `HMAC` `Latency Benchmarking` `JSONL Audit Logging` `Regression Testing` `Git` `GitHub`
+
+ [View Zero-Trust Cloud Control-Plane Defense — Automated IAM Privilege-Escalation Detection, Session Revocation & Self-Healing Drift Remediation](https://docs.google.com/document/d/1piW3sjjnJ8GxyTP_9IY0bn-whdc6a2P-/edit?usp=sharing&ouid=117891865848714392423&rtpof=true&sd=true)
+
+---
 # 2. Enterprise DevSecOps & Container Supply Chain Security
 ---
 
