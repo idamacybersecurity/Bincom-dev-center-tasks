@@ -5,8 +5,7 @@ This repository documents selected cybersecurity and DevSecOps tasks I worked on
 The projects below demonstrate my practical experience in application security, secure CI/CD, security automation, software supply-chain security, container security, policy-as-code, vulnerability management, and cloud security.
 
 ---
-
-# PHASE 2: HARDEN, PROVE AND EXTEND (ZERO COST)
+PHASE 2: HARDEN, PROVE AND EXTEND (ZERO COST)
 
 **Zero-Trust Cloud Control-Plane Defense — Automated IAM Privilege-Escalation Detection, Session Revocation & Self-Healing Drift Remediation**
 
@@ -39,6 +38,8 @@ Hardened, extended, and validated an automated cloud control-plane defense platf
 
 `Python` `boto3` `pytest` `Terraform` `LocalStack` `Docker` `AWS EC2` `Ubuntu Linux` `AWS IAM` `AWS STS` `CloudTrail` `EventBridge` `SQS` `KMS` `S3` `Secrets Manager` `OPA` `Rego` `Conftest` `Policy as Code` `SOAR` `Automated Quarantine` `Session Revocation` `IAM Privilege-Escalation Detection` `AssumeRole Attribution` `Replay Protection` `Configuration Drift Detection` `Live API Mutation Testing` `Self-Healing Remediation` `Rollback Validation` `Ed25519` `Detached Digital Signatures` `Forensic Evidence` `Latency Benchmarking` `Regression Testing` `Git` `GitHub`
 
+ [View PHASE 2: HARDEN, PROVE AND EXTEND](https://docs.google.com/document/d/1V2z1yTYMe-SvIatg2zCUtmaN-RJ6P1iZ/edit?usp=sharing&ouid=117891865848714392423&rtpof=true&sd=true)
+ 
 ---
 
 # Zero-Trust Cloud Control-Plane Defense — Automated IAM Privilege-Escalation Detection, Session Revocation & Self-Healing Drift Remediation
