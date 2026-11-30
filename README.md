@@ -70,7 +70,7 @@ Designed, implemented, and tested a control-plane defense for an emulated AWS en
 
 `Python` `boto3` `pytest` `Terraform` `LocalStack` `Docker` `AWS EC2` `Ubuntu Linux` `AWS IAM` `AWS STS` `CloudTrail` `EventBridge` `SQS` `KMS` `S3` `Secrets Manager` `VPC` `OPA` `Rego` `Conftest` `Policy as Code` `SOAR` `Automated Quarantine` `Session Revocation` `Privilege Escalation Detection` `Configuration Drift Detection` `Forensic Snapshots` `HMAC` `Latency Benchmarking` `JSONL Audit Logging` `Regression Testing` `Git` `GitHub`
 
- [View Zero-Trust Cloud Control-Plane Defense — Automated IAM Privilege-Escalation Detection, Session Revocation & Self-Healing Drift Remediation](https://docs.google.com/document/d/1piW3sjjnJ8GxyTP_9IY0bn-whdc6a2P-/edit?usp=sharing&ouid=117891865848714392423&rtpof=true&sd=true)
+ [View Zero-Trust Cloud Control-Plane Defense — Automated IAM Privilege-Escalation Detection, Session Revocation & Self-Healing Drift Remediation](https://docs.google.com/document/d/1r1z4ityDVXYQxh3ac10V7Qw-ZgTHnEZ5/edit?usp=sharing&ouid=117891865848714392423&rtpof=true&sd=true)
 
 ---
 # 2. Enterprise DevSecOps & Container Supply Chain Security
