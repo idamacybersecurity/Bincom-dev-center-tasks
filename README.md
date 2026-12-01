@@ -38,7 +38,7 @@ Hardened, extended, and validated an automated cloud control-plane defense platf
 
 `Python` `boto3` `pytest` `Terraform` `LocalStack` `Docker` `AWS EC2` `Ubuntu Linux` `AWS IAM` `AWS STS` `CloudTrail` `EventBridge` `SQS` `KMS` `S3` `Secrets Manager` `OPA` `Rego` `Conftest` `Policy as Code` `GitHub Actions` `SOAR` `Automated Quarantine` `Session Revocation` `IAM Privilege-Escalation Detection` `AssumeRole Attribution` `Replay Protection` `Configuration Drift Detection` `Live API Mutation Testing` `Self-Healing Remediation` `Rollback Validation` `Ed25519` `Detached Digital Signatures` `Forensic Evidence` `Latency Benchmarking` `Regression Testing` `Git` `GitHub`
 
- [View PHASE 2: HARDEN, PROVE AND EXTEND](https://docs.google.com/document/d/123tXgtS7y9epXR1rv-Z3tx37wHS9G0Vu/edit?usp=sharing&ouid=117891865848714392423&rtpof=true&sd=true)
+ [View PHASE 2: HARDEN, PROVE AND EXTEND](https://docs.google.com/document/d/1MXxqU9YmbwRrPdgAgelt-jcqB9wmgeMq/edit?usp=sharing&ouid=117891865848714392423&rtpof=true&sd=true)
  
 ---
 
