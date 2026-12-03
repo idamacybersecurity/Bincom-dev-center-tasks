@@ -5,6 +5,44 @@ This repository documents selected cybersecurity and DevSecOps tasks I worked on
 The projects below demonstrate my practical experience in application security, secure CI/CD, security automation, software supply-chain security, container security, policy-as-code, vulnerability management, and cloud security.
 
 ---
+
+# PHASE 3: ADVERSARY-INFORMED DETECTION REMEDIATION AND REAL-CLOUD READINESS
+
+**Zero-Trust Cloud Control-Plane Defense — MITRE ATT&CK Detection Coverage, Automated Response Safety & Cloud Security Validation**
+
+Extended the Cloud Control Plane Defense platform with adversary-informed detection remediation, stronger responder-safety controls, expanded regression coverage, and a documented path toward real-AWS validation. Phase 3 focused on closing eight identified MITRE ATT&CK for Cloud detection gaps, validating detection behaviour through replayable CloudTrail-shaped events, preventing unsafe automated containment, and integrating the completed implementation into the repository's `main` branch.
+
+The work addressed control-plane threats involving privileged cloud access, unexpected role assumptions, firewall modifications, instance termination, unauthorized IAM identity creation, SSH public-key delivery, password spraying, and credential exposure through S3 object retrieval. Implementation and testing were performed in the existing LocalStack-based environment. No live AWS attack or containment exercise was performed.
+
+### Key Activities
+
+- **Completed an adversary-emulation coverage matrix** mapping 12 documented scenarios to MITRE ATT&CK for Cloud across IAM privilege escalation, defence evasion, credential access, and persistence. The matrix uses 18 replayable CloudTrail-shaped event records and documents expected detection outcomes and response behaviour.
+- **Remediated T1548.005 – Temporary Elevated Cloud Access**, adding detection for the project's privileged AssumeRole-chain pattern and generating HIGH `privileged_role_chain` alerts. This uses a project-specific role-path heuristic; it does not evaluate effective IAM permissions or establish comprehensive privilege-escalation coverage.
+- **Implemented T1078.004 – Cloud Account Access detection**, adding configurable expected role-caller relationships. Unexpected role assumptions generate HIGH alerts while preserving originating-user attribution across role sessions. Ambiguous attribution fails closed.
+- **Strengthened T1686.001 – Cloud Firewall Modification detection**, covering supported EC2 security-group ingress, egress, and rule-modification events. Unrestricted public ingress through `AuthorizeSecurityGroupIngress` and `ModifySecurityGroupRules` is classified HIGH; unrestricted egress and other supported modifications remain MEDIUM. Focused firewall tests passed.
+- **Implemented T1578.003 – Cloud Instance Termination detection**, adding coverage for EC2 instance termination activity and its corresponding alert behaviour.
+- **Implemented T1136.003 – IAM User Creation detection**, identifying IAM `CreateUser` attempts and successful operations. Successful alerts record the created user's identity details where valid response data is available.
+- **Implemented T1098.004 – SSH Public-Key Delivery detection**, detecting EC2 Instance Connect `SendSSHPublicKey` attempts and outcomes. Alerts record the validated instance ID and OS username without exposing submitted public-key material. This detects public-key delivery events; it does not independently prove persistent modification of an instance's `authorized_keys` file.
+- **Implemented T1110.003 – Password Spraying detection**, correlating failed AWS ConsoleLogin events involving at least three distinct valid usernames from the same valid source IP and AWS account within the configurable detection window. Successful logins, repeated or masked usernames, and invalid or missing source IPs are excluded. Alerts avoid exposing attempted usernames and passwords.
+- **Implemented T1552.001 – Credentials in Files detection**, identifying successful S3 `GetObject` activity involving credential-oriented filenames, including environment files, credential formats, private-key names, secrets files, and kubeconfig files. Alert metadata records the credential category and SHA-256 fingerprint rather than raw credential material. A filename match does not prove that an object contains valid credentials.
+- **Established explicit automated-containment boundaries** for SSH public-key delivery, password spraying, and credential-oriented S3 object retrieval. These detections remain supported, but are marked containment-ineligible. The watcher and SOAR responder reject automated containment requests for these alert types.
+- **Preserved responder safety controls**, including protected-principal restrictions, dry-run defaults, and safeguards against unsupported containment actions. Detection and containment eligibility are treated as separate decisions.
+- **Expanded regression coverage** for the eight remediation areas, including event classification, successful and attempted API outcomes, attribution, alert metadata, severity handling, and containment restrictions.
+- **Validated detection coverage against the documented adversary matrix.** Following the remediation work, all 12 documented scenarios are classified as detected within their defined test scope. This classification does not imply universal detection of every behaviour associated with the corresponding ATT&CK techniques.
+- **Retained historical detection-quality measurements with appropriate qualifications.** The original D2 experiment remains a fixture-based measurement and was not recalculated across all eight subsequent remediation detections. It is not presented as aggregate production detection accuracy.
+- **Completed the final full regression on the original Phase 3 worktree:** 383 tests passed in 75.58 seconds. Following integration, 376 tests passed in the isolated merged worktree; the remaining seven Terraform-state-dependent drift-reconciler tests passed separately in the original Phase 3 worktree. Together, the results provide passing evidence for all 383 tests across the two worktrees, not one uninterrupted 383-test run in the integrated worktree.
+- **Updated the repository README and Phase 3 technical report** with the completed remediation details, detection coverage, test evidence, containment boundaries, implementation qualifications, and real-cloud validation limitations.
+- **Integrated the Phase 3 implementation into the GitHub `main` branch.** The implementation commit is `9969fb6f439b32233bc09291d3c287dc9c4a11ec`; merge commit `44f1faf` successfully integrated the changes into `main` and was pushed to GitHub.
+- **Documented the real-AWS validation requirements**, including native CloudTrail delivery, StopLogging caller attribution, STS role-session revocation, actual IAM authorization behaviour, and native AWS service-delivery semantics. These remain outside the demonstrated LocalStack validation scope.
+- **Maintained the zero-cost boundary:** no paid AWS services were provisioned, and no live AWS attack or containment test was conducted. LocalStack and synthetic-event results do not establish production AWS readiness.
+
+### Tools & Technologies
+
+`Python` `boto3` `pytest` `Terraform` `LocalStack` `Docker` `AWS EC2` `Ubuntu Linux` `AWS IAM` `AWS STS` `CloudTrail` `EventBridge` `SQS` `EC2` `S3` `MITRE ATT&CK for Cloud` `Adversary Emulation` `CloudTrail Event Replay` `IAM Privilege-Escalation Detection` `AssumeRole Attribution` `Cloud Firewall Monitoring` `Instance Termination Detection` `IAM User Creation Detection` `Password Spraying Detection` `Credential Exposure Detection` `SOAR` `Automated Containment Safety` `Session-Aware Response` `Regression Testing` `Security Event Analysis` `Git` `GitHub` `Technical Documentation`
+
+ [View PHASE 3:ADVERSARY-INFORMED DETECTION REMEDIATION AND REAL-CLOUD READINESS](https://docs.google.com/document/d/1ZItjaZMiGjWYRrm22T6uzgBH1857tuZm/edit?usp=sharing&ouid=117891865848714392423&rtpof=true&sd=true)
+
+---
 PHASE 2: HARDEN, PROVE AND EXTEND (ZERO COST)
 
 **Zero-Trust Cloud Control-Plane Defense — Automated IAM Privilege-Escalation Detection, Session Revocation & Self-Healing Drift Remediation**
