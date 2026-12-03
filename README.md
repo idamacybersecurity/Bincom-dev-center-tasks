@@ -6,7 +6,7 @@ The projects below demonstrate my practical experience in application security, 
 
 ---
 
-# PHASE 3: ADVERSARY-INFORMED DETECTION REMEDIATION AND REAL-CLOUD READINESS
+PHASE 3: ADVERSARY-INFORMED DETECTION REMEDIATION AND REAL-CLOUD READINESS
 
 **Zero-Trust Cloud Control-Plane Defense — MITRE ATT&CK Detection Coverage, Automated Response Safety & Cloud Security Validation**
 
@@ -80,7 +80,7 @@ Hardened, extended, and validated an automated cloud control-plane defense platf
  
 ---
 
-# Zero-Trust Cloud Control-Plane Defense — Automated IAM Privilege-Escalation Detection, Session Revocation & Self-Healing Drift Remediation
+Zero-Trust Cloud Control-Plane Defense — Automated IAM Privilege-Escalation Detection, Session Revocation & Self-Healing Drift Remediation
 
 Designed, implemented, and tested a control-plane defense for an emulated AWS environment (LocalStack on an EC2 host) within the Enterprise DevSecOps Pipeline: a policy-as-code gate in front of Terraform, a stateful CloudTrail and EventBridge detector with AssumeRole attribution, a fail-closed IAM quarantine responder, and a drift reconciler that snapshots and rolls back out-of-band changes. The work addressed the risk that an attacker with an over-privileged IAM identity can escalate, disable logging, harvest secrets, or persist through console changes without touching a workload.
 
